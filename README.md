@@ -1,12 +1,14 @@
-### pocket-programming
+# pocket-programming
 
-Turn a Windows 10 desktop running WSL2 Ubuntu into an always-on remote development environment accessible from an iPhone (Termius + Bluetooth keyboard) over Tailscale. For the full architectural write-up and hardware/workflow notes, see [Pocket Programming on autumnchiu.com](https://autumnchiu.com/projects/pocket-programming/).
+Ever wished you could code away from home? Now you can—follow the instructions below to turn your Windows 10/11 desktop into an always-on, Linux-based development server. SSH or Mosh in via the Termius app on your phone, and whip out your Bluetooth keyboard for an on-the-go programming experience. For a detailed writeup, gotchas, and further notes, click [here]((https://autumnchiu.com/projects/pocket-programming/).
 
-#### stack
-* **Host:** Windows 10 + WSL2 (`Ubuntu-24.04`, hostname `minibox`) kept alive via `.wslconfig` idle overrides and a Windows Scheduled Task (`WSL2-KeepAlive`).
-* **Networking:** Tailscale private mesh network + OpenSSH Server + Mosh (survives cellular handoffs and iOS app switching).
-* **Terminal & Editor:** `tmux` (rebound `C-q` prefix, mouse scrolling, auto-attaching persistent `main` session) + `emacs-nox` (mobile-safe keybindings).
-* **Runtime & Version Control:** Git (Ed25519 SSH auth) + Node.js 22 LTS & `npm`.
+## tech used
+
+- **Host**: A [Windows 10/11](https://www.microsoft.com/en-us/windows) computer connected to the Internet that you don't mind leaving on 24/7. I built my configuration on Windows 10, but in theory 11 should work too.
+- **Linux Environment** Uses [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install), a handy Windows tool that spins up a near-native [Linux](https://www.linux.org/) environment of your choice. Faster than a VM, easier to use than dual-booting—it's the best of all worlds. This README assumes [Ubuntu](https://ubuntu.com/), but you can use your distro of choice.
+- **Networking**: [Tailscale](https://tailscale.com/) installed on both WSL2/Ubuntu and your phone/tablet/other mobile device. Creates a "local" area network accessible from anywhere on the Internet (completely safe, I promise!).
+- **Terminal**: [Tmux](https://tmux.app/) terminal multiplexer. Multiple windows, resilience against disconnects, consistent sessions between devices—all essential for developers on the move.
+- **Editor**: I use [emacs](https://www.gnu.org/software/emacs/) for all my development work; if you rely on IDEs, consider this your sign from above to give emacs or ([vim](https://www.vim.org/)) a try!
 
 #### repo structure
 * `setup-windows.ps1` — Windows host bootstrap script (WSL2 update, `.wslconfig`, AC powercfg rules, and `WSL2-KeepAlive` task).
