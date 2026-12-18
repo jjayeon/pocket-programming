@@ -14,7 +14,7 @@ Ever wished you could code away from home? Now you can—follow the instructions
 
 ## file guide
 
-- `setup-windows.psl`: Setup file for Windows settings. Internet scripts are scary, so here's a brief summary of what it does:
+- `setup-windows.ps1`: Setup file for Windows settings. Internet scripts are scary, so here's a brief summary of what it does:
     - Updates `wsl.exe`
     - Verifies that your target distro is available (installing if needed)
     - Inspects your system to set sensible maximums for RAM, processors, and swap space
@@ -42,12 +42,12 @@ Ever wished you could code away from home? Now you can—follow the instructions
 1. **Configure BIOS & Windows Power Settings (Manual):**
     - (optional) [Load into your motherboard BIOS/UEFI](https://www.hp.com/us-en/tech-takes/software/how-to/how-to-enter-bios-setup-windows-pcs.html) to enable auto-recovery after a power outage. (If you don't know what BIOS/UEFI means, skip this step.)
     - Go to Windows Settings -> System -> Power and disable sleep mode on idle.
-    - Edit `setup-windows.psl` to include your desired distro and Linux host name. (set to Ubuntu and "minibox" by default).
+    - Edit `setup-windows.ps1` to include your desired distro and Linux host name. (set to Ubuntu and "minibox" by default).
   
-2. **Run `setup-windows.psl` (Admin PowerShell):**
+2. **Run `setup-windows.ps1` (Admin PowerShell):**
     - In Windows PowerShell, run:
    ```powershell
-   .\setup-windows.psl
+   .\setup-windows.ps1
    ```
 
 3. **Run `setup-ubuntu.sh` (Ubuntu):**
